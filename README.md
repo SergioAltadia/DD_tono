@@ -3,9 +3,14 @@
 **Un juego de gestión de fortaleza con combate basado en cartas y mecánicas de D&D**
 
 [![Deploy Status](https://img.shields.io/badge/Deploy-Vercel-brightgreen)](https://traefnejbqh6-saparicio-3670-saparicio-altadiagroups-projects.vercel.app)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue)](https://github.com/features/actions)
+[![Tests](https://img.shields.io/badge/Tests-Vitest-brightgreen)](https://vitest.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Phaser](https://img.shields.io/badge/Phaser-3.70-orange)](https://phaser.io/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.1-green)](https://www.w3.org/WAI/WCAG21/quickref/)
+[![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN-blue)](src/lib/i18n.ts)
 
 ## 🎮 Jugar Ahora
 
@@ -21,6 +26,7 @@ Fortress D&D Manager es un innovador juego que combina la gestión estratégica 
 - **Construcción de Zonas**: Alquimia, Herrería, Taller, Mercado, Entrenamiento y Cuarteles
 - **Sistema de Recursos**: Oro, Materiales, Comida y Población
 - **Progresión**: Mejora tu fortaleza y desbloquea nuevas capacidades
+- **Validación de Datos**: Sistema robusto con Zod para integridad de datos
 
 ### 👥 Gestión de Personal
 - **6 Tipos de Personal**: Alquimista, Herrero, Artesano, Mercader, Entrenador y Guardia
@@ -43,6 +49,30 @@ Fortress D&D Manager es un innovador juego que combina la gestión estratégica 
 - **Guardado Automático**: Tu progreso se guarda automáticamente cada 30 segundos
 - **Guardado Manual**: Guarda tu partida cuando quieras
 - **Importar/Exportar**: Respalda y restaura tus datos de juego
+- **Validación Segura**: Validación de datos antes de guardar y cargar
+
+### ♿ Accesibilidad
+- **Navegación por Teclado**: Atajos de teclado para todas las acciones principales
+- **Screen Reader Support**: ARIA labels y roles semánticos
+- **Focus Management**: Gestión inteligente del foco
+- **Reduced Motion**: Respeta las preferencias de movimiento reducido
+
+### 🌐 Internacionalización
+- **Múltiples Idiomas**: Español e Inglés
+- **Cambio Dinámico**: Cambia el idioma sin recargar
+- **Formateo de Números**: Formateo localizado de números y fechas
+
+### 🚀 Rendimiento
+- **Lazy Loading**: Carga diferida de componentes
+- **Code Splitting**: División automática del código
+- **React.memo**: Optimización de re-renders
+- **Performance Monitoring**: Monitoreo de FPS y métricas
+
+### 🛡️ Calidad y Fiabilidad
+- **Error Boundaries**: Captura y manejo elegante de errores
+- **Type Safety**: TypeScript estricto en toda la aplicación
+- **Automated Testing**: Suite completa de tests unitarios
+- **CI/CD**: Integración y despliegue continuos con GitHub Actions
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -51,16 +81,24 @@ Fortress D&D Manager es un innovador juego que combina la gestión estratégica 
 - **TypeScript** - Tipado estático para JavaScript
 - **Vite** - Herramienta de construcción rápida
 - **Tailwind CSS** - Framework de CSS utilitario
+- **Zustand** - Gestión de estado ligera y rápida
 
 ### Motor de Juego
 - **Phaser.js 3.70** - Motor de juegos 2D para web
 - **Canvas API** - Renderizado de gráficos
 - **WebGL** - Aceleración por hardware
 
-### Herramientas de Desarrollo
+### Calidad y Testing
+- **Vitest** - Framework de testing ultrarrápido
+- **React Testing Library** - Testing de componentes React
+- **Zod** - Validación de esquemas TypeScript-first
 - **ESLint** - Linter para JavaScript/TypeScript
+
+### Herramientas de Desarrollo
+- **GitHub Actions** - CI/CD automatizado
 - **PostCSS** - Procesador de CSS
-- **Webpack** - Bundler de módulos
+- **Error Boundaries** - Manejo robusto de errores
+- **i18n System** - Internacionalización ES/EN
 
 ### Despliegue
 - **Vercel** - Plataforma de despliegue
@@ -90,14 +128,20 @@ npm run dev
 
 ```bash
 # Desarrollo
-npm run dev          # Inicia el servidor de desarrollo
-npm run build        # Construye la aplicación para producción
-npm run preview      # Vista previa de la construcción
-npm run lint         # Ejecuta el linter
+npm run dev              # Inicia el servidor de desarrollo
+npm run build            # Construye la aplicación para producción
+npm run preview          # Vista previa de la construcción
+npm run lint             # Ejecuta el linter
+npm run check            # Verificación de tipos TypeScript
+
+# Testing
+npm run test             # Ejecuta tests en modo watch
+npm run test:run         # Ejecuta tests una vez
+npm run test:ui          # Ejecuta tests con interfaz gráfica
+npm run test:coverage    # Genera reporte de cobertura
 
 # API (opcional)
-npm run api:dev      # Inicia el servidor API en desarrollo
-npm run api:build    # Construye la API
+npm run server:dev       # Inicia el servidor API en desarrollo
 ```
 
 ## 🎯 Cómo Jugar
@@ -210,9 +254,58 @@ VITE_GAME_DEBUG=false
 
 Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
 
+## 🆕 Mejoras Recientes
+
+### Sistema de Testing Completo
+- ✅ Framework Vitest configurado
+- ✅ React Testing Library integrado
+- ✅ Cobertura de código
+- ✅ Tests unitarios para utilidades y componentes
+
+### Manejo Robusto de Errores
+- ✅ Error Boundaries en toda la aplicación
+- ✅ Sistema centralizado de logging
+- ✅ Categorización y severidad de errores
+- ✅ Reportes de error detallados
+
+### Validación de Datos
+- ✅ Schemas Zod para toda la data del juego
+- ✅ Validación en guardado/carga
+- ✅ Type-safety mejorado
+- ✅ Prevención de corrupción de datos
+
+### Accesibilidad Mejorada
+- ✅ Atajos de teclado completos
+- ✅ ARIA labels y roles
+- ✅ Screen reader support
+- ✅ Focus management
+- ✅ Respeto por preferencias del usuario
+
+### Internacionalización
+- ✅ Sistema i18n completo
+- ✅ Español e Inglés
+- ✅ Formateo localizado
+- ✅ Cambio dinámico de idioma
+
+### Optimizaciones de Rendimiento
+- ✅ Lazy loading de componentes
+- ✅ Code splitting automático
+- ✅ React.memo optimizations
+- ✅ Performance hooks
+- ✅ FPS monitoring
+
+### CI/CD
+- ✅ GitHub Actions workflows
+- ✅ Tests automatizados
+- ✅ Linting automático
+- ✅ Build y deploy automatizado
+- ✅ Security scanning
+
 ## 🤝 Contribuciones
 
-Las contribuciones son bienvenidas. Por favor:
+Las contribuciones son bienvenidas. Por favor revisa [CONTRIBUTING.md](CONTRIBUTING.md) para más detalles.
+
+Proceso rápido:
 
 1. Fork el proyecto
 2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
